@@ -1,6 +1,6 @@
 # Campos no XML
 O exemplo abaixo de uma NFE assinada inclui todos os campos (alguns obrigatórios , outros opcionais) que podem ser encontrados no XML de uma NFE e explicita a estrutura a ser seguida.
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <NFe xmlns="http://www.portalfiscal.inf.br/nfe">
 <infNFe Id="NFe43120103987283000133550010000006241607910981" versao="2.00">
