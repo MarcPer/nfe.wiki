@@ -1,5 +1,6 @@
 # Campos no XML
 A tabela abaixo mostra campos (obrigatórios ou opcionais) que podem ser encontrados no XML de uma NFE. A primeira coluna indica o campo e seus pais. Por exemplo, `<infNFe><emit><CNPJ>` dá a descrição do campo CNPJ, mas também indica que ele deverá estar dentro da tag `<emit>`, que por sua vez estará dentro da tag `<infNFe>`, como a seguir:
+
     <infNFe Id="NFe43120103987283000133550010000006241607910981" versao="2.00">
     <emit>
     <CNPJ>03987283000133</CNPJ>
