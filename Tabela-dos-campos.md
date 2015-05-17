@@ -167,3 +167,6 @@ Campo | Descrição | Referência |
 `ide` | Informações gerais da nota, como a categoria do serviço e data de emissão |
 `cUF` | Código da Unidade Federal | [IBGE](http://www.ibge.gov.br/home/geociencias/areaterritorial/principal.shtm) |
 `cNF` | Código aleatório da nota. | [Nota técnica 2007/005](http://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=OK31wgvsgf0=), pág. 4 |
+`natOp` | Natureza da operação |  |
+`indPag` |   |   |
+`mod` | Modelo da nota: 55 para NFE e 65 para nota fiscal de consumidor eletrônica (NFCe).  | [Nota técnica 2012/004] (http://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=FbhXv6LN5zw=) e [perguntas frequentes] (http://www.nfe.fazenda.gov.br/portal/perguntasFrequentes.aspx?tipoConteudo=E4+tmY+ODf4=) |
