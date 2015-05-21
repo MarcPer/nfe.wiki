@@ -166,7 +166,18 @@ Campo | Descrição | Referência |
 `infNFe` | Informações da nota. Apenas informações da assinatura não são colocadas dentro desta tag. |
 `ide` | Informações gerais da nota, como a categoria do serviço e data de emissão |
 `cUF` | Código da Unidade Federal | [IBGE](http://www.ibge.gov.br/home/geociencias/areaterritorial/principal.shtm) |
-`cNF` | Código aleatório da nota. | [Nota técnica 2007/005](http://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=OK31wgvsgf0=), pág. 4 |
+`cNF` | Código arbitrário de 8 caracteres incluído, com `tpEmis`, na chave de acesso. | [Nota técnica 2007/005](http://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=OK31wgvsgf0=), pág. 4 |
 `natOp` | Natureza da operação |  |
-`indPag` |   |   |
+`indPag` | Forma de pagamento (0: à vista, 1: à prazo, 2: outros)  | [Nota técnica 2013/005] (http://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=Y8Fq5xEqz7M=)  |
 `mod` | Modelo da nota: 55 para NFE e 65 para nota fiscal de consumidor eletrônica (NFCe).  | [Nota técnica 2012/004] (http://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=FbhXv6LN5zw=) e [perguntas frequentes] (http://www.nfe.fazenda.gov.br/portal/perguntasFrequentes.aspx?tipoConteudo=E4+tmY+ODf4=) |
+`tpEmis` | Forma de emissão da NFE (Normal é _1_) | [Nota técnica 2007/005](http://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=OK31wgvsgf0=), pág. 3 |
+`emit` | Tag raiz com as informações do emitente | |
+`CNPJ` | CNPJ do emitente | |
+`xNome` | Nome da empresa | |
+`xFant` | Nome fantasia da empresa | |
+`enderEmit` | Tag dentro da qual são incluídas informações de endereço do emitente. | |
+`xLgr` | Logradouro | |
+`nro` | Número do endereço | |
+`xBairro` | Bairro | |
+`cMun` | Código do município | [IBGE] (http://www.ibge.gov.br/home/geociencias/areaterritorial/area.shtm) |
+`fone` | Telefone com DDD seguido do número. Comporta até 11 dígitos. | [Nota técnica 2007/005](http://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=OK31wgvsgf0=), pág. 4 |
