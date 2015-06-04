@@ -176,7 +176,7 @@ Todos os campos estão descritos na [nota técnica 2013/005 v1.22](http://www.nf
 7. **Tipo**: Atributo para tags cujos filhos são valores e não outras tags, como `<dEmi>2010-12-02</dEmi>`. Pode ser um dos seguintes:
   * **C**: Caracter qualquer
   * **N**: Número inteiro ou racional com ponto separando os decimais
-  * **D**: Data no formato *AAAA-MM-DDTHH:mm:ss* como em `<dhRecbto>2010-12-02T16:59:41</dhRecbto>`
+  * **D**: Data no formato especificado na coluna **Observação**. Pode ser *AAAA-MM-DDTHH:mm:ss* como em `<dhRecbto>2010-12-02T16:59:41</dhRecbto>` ou *AAAA-MM-DD* como em `<dVenc>2014-05-28</dVenc>`.
 8. **Ocor.**: Número de ocorrências de uma tag. Por exemplo, a tag `<detExport>` está associada ao valor 0-500 nessa coluna, e pode portanto aparecer na nota fiscal de 0 a quinhentas vezes.
 9. **Tam.**: Tamanho permitido do valor em uma tag do tipo **E**, i.e. uma tag que não tem outras tags como filhas. Pode ser um intervalo como *1-60* em `cProd`, um conjunto como *0, 8, 12, 13, 14* em `cEANTrib`, e pode incluir tamanhos possíveis antes e depois do ponto separador no caso de campos numéricos. Por exemplo, o campo `vUnTrib` tem tamanho *11v0-10*, o que significa 11 dígitos antes do ponto e de 0 a 10 depois (e.g. 12345678901.0001).
 10. **Observação**: Observação específica do campo.
