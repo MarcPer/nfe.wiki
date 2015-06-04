@@ -1,5 +1,5 @@
-# Campos no XML
-O exemplo abaixo de uma NFE assinada inclui todos os campos (alguns obrigatórios , outros opcionais) que podem ser encontrados no XML de uma NFE e explicita a estrutura a ser seguida.
+### Exemplo
+O exemplo abaixo de uma NFE já assinada inclui alguns dos campos (alguns obrigatórios , outros opcionais) que podem ser encontrados no XML de uma NFE e explicita a estrutura a ser seguida.
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <NFe xmlns="http://www.portalfiscal.inf.br/nfe">
@@ -157,7 +157,32 @@ O exemplo abaixo de uma NFE assinada inclui todos os campos (alguns obrigatório
 </NFe>
 ```
 
-Abaixo uma tabela com a descrição de cada campo e referências pertinentes:
+### Como ler o manual de leiaute da Receita
+Todos os campos estão descritos na [nota técnica 2013/005 v1.22](http://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=tW+YMyk/50s=), no anexo I, mas não há legenda no documento, que resolvi incluir abaixo:
+
+1. **#**: Número incremental do campo para referência no próprio anexo.
+2. **ID**: Identificador usado apenas para referência no próprio anexo.
+3. **Campo**: Nome do campo que estará no arquivo XML
+4. **Descricao**: Descrição sobre o campo
+5. **Ele**: Tipo do campo, que deve ser um dos seguintes
+  * **G**: Tag de XML com filhos, e.g. a tag `<ide>` em `<ide> <cUF>31</cUF> </ide>`
+  * **A**: Atributo da tag referenciada na coluna `Pai`, e.g. o atributo `nItem` em `<det nItem="1">`
+  * **ID**: Atributo `ID` da tag `infNFe` 
+  * **RC**: Regra de validação, não deve ser preenchido.
+  * **E**: Tag contendo valor cujo tipo é especificado na coluna **Tipo**. Por exemplo, a tag `<cUF>` em `<cUF>31</cUF>`
+  * **CE**:
+  * **CG**:
+6. **Pai**: Tag pai do item. Se item for também uma tag, deverá estar dentro da tag pai; se for um atributo, deverá estar na própria tag pai, como `versao` em `<infNFe versao="...">`, cujo pai é `infNFe`
+7. **Tipo**: Atributo para tags cujos filhos são valores e não outras tags, como `<dEmi>2010-12-02</dEmi>`. Pode ser um dos seguintes:
+  * **C**: Caracter qualquer
+  * **N**: Número inteiro ou racional com ponto separando os decimais
+  * **D**: Data no formato *AAAA-MM-DDTHH:mm:ss* como em `<dhRecbto>2010-12-02T16:59:41</dhRecbto>`
+8. **Ocor.**: Número de ocorrências de uma tag. Por exemplo, a tag `<detExport>` está associada ao valor 0-500 nessa coluna, e pode portanto aparecer na nota fiscal de 0 a quinhentas vezes.
+9. **Tam.**: Tamanho permitido do valor em uma tag do tipo **E**, i.e. uma tag que não tem outras tags como filhas. Pode ser um intervalo como *1-60* em `cProd`, um conjunto como *0, 8, 12, 13, 14* em `cEANTrib`, e pode incluir tamanhos possíveis antes e depois do ponto separador no caso de campos numéricos. Por exemplo, o campo `vUnTrib` tem tamanho *11v0-10*, o que significa 11 dígitos antes do ponto e de 0 a 10 depois (e.g. 12345678901.0001).
+10. **Observação**: Observação específica do campo.
+
+### Minúcias em campos específicos
+Alguns esclarecimentos sobre campos específicos:
 
 Campo | Descrição | Referência |
 ----- | --------- | ---------- |
