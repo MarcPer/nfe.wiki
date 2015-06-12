@@ -182,12 +182,12 @@ Todos os campos estão descritos na [nota técnica 2013/005 v1.22](http://www.nf
 10. **Observação**: Observação específica do campo.
 
 ### Minúcias em campos específicos
-Chave de acesso da nota. Toda nota fiscal tem uma tag `NFe` com o atributo `Id`, chamado na documentação técnica de "Chave de acesso", e cujo valor é uma sequência de 47 caracteres. A chave de acesso é formada, segundo a [NT2009/006](http://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=tW+YMyk/50s=), pelos seguintes, na ordem mostrada:
+Chave de acesso da nota. Toda nota fiscal tem uma tag `NFe` com o atributo `Id`, chamado na documentação técnica de "Chave de acesso", e cujo valor é uma sequência de 47 caracteres. A chave de acesso é formada, segundo a [NT2009/006](http://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=tW+YMyk/50s=) pág. 37, pelos seguintes, na ordem mostrada:
 
 * Caracteres *NFe*: (importante manter as maiúsculas e a letra *e* minúscula) [3 caracteres]
 * AAMM: Ano e mês da emissão da nota (eg. 1504) [4 caracteres]
 * CNPJ: CNPJ do emitente [14 caracteres]
-* mod: Modelo da nota (tipicamente 55; 65 para NFC-e) [2 caracteres]
+* mod: Modelo da nota (tipicamente 55; 65 para NFC-e; ver [NT2013/005-v1.22](http://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=tW+YMyk/50s=), pág. 45) [2 caracteres]
 * serie: Número escolhido pelo emitente para controle interno [3 caracteres]
 * nNF: Número do documento fiscal
 * tpEmis: Tipo de emissão. Ver [NT2013/005-v1.22](http://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=tW+YMyk/50s=) [1 caracter]
@@ -200,12 +200,12 @@ A somatória dos resultados das ponderações dos algarismos é dividida por 11 
  DV = 11 - (resto da divisão)  
 Quando o resto da divisão for 0 (zero) ou 1 (um), o DV deverá ser igual a 0 (zero).
 
-**Exemplo**: Suponha que a chave tenha apenas 10 caracteres se desconsiderados o "NFe" e DV. Nesse caso o algoritmo seria aplicado da seguinte forma
+**Exemplo**: Suponha que a chave tenha apenas 10 caracteres se desconsiderados o "NFe" e DV. Nesse caso o algoritmo seria aplicado da seguinte forma:
 
-| Dígito        | 1  | 5  | 0  | 6  | 4  | 7  | 9  | 0  | 1  | 2  |
-| ------------- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
-| Multiplicador | 3  | 2  | 9  | 8  | 7  | 6  | 5  | 4  | 3  | 2  | 
-| Produto       | 3  | 10 | 0  | 48 | 32 | 49 | 54 | 0  | 3  | 4  |
+Dígito | 1 | 5 | 0 | 6 | 4 | 7 | 9 | 0 | 1 | 2
+------ | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+Multiplicador | 3 | 2 | 9 | 8  | 7 | 6 | 5 | 4 | 3 | 2
+**Produto** | 3 | 10 | 0 | 48 | 32 | 49 | 54 | 0 | 3 | 4
 
 A soma dos produtos é 203 que, dividido por dá 18 resto 5. O dígito verificador logo é 11 - 5 = 6.
 
