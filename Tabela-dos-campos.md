@@ -182,13 +182,40 @@ Todos os campos estão descritos na [nota técnica 2013/005 v1.22](http://www.nf
 10. **Observação**: Observação específica do campo.
 
 ### Minúcias em campos específicos
-Alguns esclarecimentos sobre campos específicos:
+Chave de acesso da nota. Toda nota fiscal tem uma tag `NFe` com o atributo `Id`, chamado na documentação técnica de "Chave de acesso", e cujo valor é uma sequência de 47 caracteres. A chave de acesso é formada, segundo a [NT2009/006](http://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=tW+YMyk/50s=), pelos seguintes, na ordem mostrada:
+
+* Caracteres *NFe*: (importante manter as maiúsculas e a letra *e* minúscula) [3 caracteres]
+* AAMM: Ano e mês da emissão da nota (eg. 1504) [4 caracteres]
+* CNPJ: CNPJ do emitente [14 caracteres]
+* mod: Modelo da nota (tipicamente 55; 65 para NFC-e) [2 caracteres]
+* serie: Número escolhido pelo emitente para controle interno [3 caracteres]
+* nNF: Número do documento fiscal
+* tpEmis: Tipo de emissão. Ver [NT2013/005-v1.22](http://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=tW+YMyk/50s=) [1 caracter]
+* cNF: Valor aleatório escolhido pelo emitente para evitar duplicidade da chave [8 caracteres]
+* DV: Dígito verificador, gerado a partir dos campos anteriores pelo algoritmo descrito a seguir [1 caracter]
+
+O dígito verificado é gerado pelo [seguinte algoritmo](www.tce.mt.gov.br/conteudo/download/id/30069):
+> O  dígito  verificador  da  chave  de  acesso  da  NF-e  é  baseado  em  um  cálculo  do módulo 11. O módulo 11 de um número é calculado multiplicando-se cada algarismo pela seqüência de multiplicadores 2,3,4,5,6,7,8,9,2,3, ... posicionados da direita para a esquerda.
+A somatória dos resultados das ponderações dos algarismos é dividida por 11 e o DV (dígito verificador) será a diferença entre o divisor (11) e o resto da divisão: 
+ DV = 11 - (resto da divisão)  
+Quando o resto da divisão for 0 (zero) ou 1 (um), o DV deverá ser igual a 0 (zero).
+
+**Exemplo**: Suponha que a chave tenha apenas 10 caracteres se desconsiderados o "NFe" e DV. Nesse caso o algoritmo seria aplicado da seguinte forma
+
+| Dígito        | 1  | 5  | 0  | 6  | 4  | 7  | 9  | 0  | 1  | 2  |
+| ------------- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
+| Multiplicador | 3  | 2  | 9  | 8  | 7  | 6  | 5  | 4  | 3  | 2  | 
+| Produto       | 3  | 10 | 0  | 48 | 32 | 49 | 54 | 0  | 3  | 4  |
+
+A soma dos produtos é 203 que, dividido por dá 18 resto 5. O dígito verificador logo é 11 - 5 = 6.
+
+### Alguns esclarecimentos sobre campos específicos:
 
 Campo | Descrição | Referência |
 ----- | --------- | ---------- |
 `xml` | Primeira tag do XML, explicita o formato do arquivo e sua decodificação (que deve ser UTF-8). | [w3schools](http://www.w3schools.com/xml/)
 `NFe` | Schema da receita que indica as tags válidas no XML |
-`infNFe` | Informações da nota. Apenas informações da assinatura não são colocadas dentro desta tag. |
+`infNFe` | Informações da nota. Apenas informações da assinatura não são colocadas dentro desta tag. Contém atributos versão e Id (chave de acesso)|
 `ide` | Informações gerais da nota, como a categoria do serviço e data de emissão |
 `cUF` | Código da Unidade Federal | [IBGE](http://www.ibge.gov.br/home/geociencias/areaterritorial/principal.shtm) |
 `cNF` | Código arbitrário de 8 caracteres incluído, com `tpEmis`, na chave de acesso. | [Nota técnica 2007/005](http://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=OK31wgvsgf0=), pág. 4 |
