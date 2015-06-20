@@ -188,7 +188,7 @@ Chave de acesso da nota. Toda nota fiscal tem uma tag `NFe` com o atributo `Id`,
 * AAMM: Ano e mês da emissão da nota (eg. 1504) [4 caracteres]
 * CNPJ: CNPJ do emitente [14 caracteres]
 * mod: Modelo da nota (tipicamente 55; 65 para NFC-e; ver [NT2013/005-v1.22](http://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=tW+YMyk/50s=), pág. 45) [2 caracteres]
-* serie: Número escolhido pelo emitente para controle interno [3 caracteres]
+* serie: Número escolhido pelo emitente para controle interno (não pode ser entre 890 a 899, restritos à emissão pelo site do Fisco nem de 900 a 999, restritos à emissão no SCAN [3 caracteres]
 * nNF: Número do documento fiscal
 * tpEmis: Tipo de emissão. Ver [NT2013/005-v1.22](http://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=tW+YMyk/50s=) [1 caracter]
 * cNF: Valor aleatório escolhido pelo emitente para evitar duplicidade da chave [8 caracteres]
