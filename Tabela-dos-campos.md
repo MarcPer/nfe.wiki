@@ -233,3 +233,4 @@ Campo | Descrição | Referência |
 `xBairro` | Bairro | |
 `cMun` | Código do município | [IBGE] (http://www.ibge.gov.br/home/geociencias/areaterritorial/area.shtm) |
 `fone` | Telefone com DDD seguido do número. Comporta até 11 dígitos. | [Nota técnica 2007/005](http://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=OK31wgvsgf0=), pág. 4 |
+`cPais` | Código do país | [Banco Central](http://www.bcb.gov.br/rex/Censo2000/port/manual/pais.asp?idpai=censo2000inf) |
