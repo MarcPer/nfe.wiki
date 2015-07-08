@@ -202,12 +202,20 @@ Quando o resto da divisão for 0 (zero) ou 1 (um), o DV deverá ser igual a 0 (z
 
 **Exemplo**: Suponha que a chave tenha apenas 10 caracteres se desconsiderados o "NFe" e DV. Nesse caso o algoritmo seria aplicado da seguinte forma:
 
-Dígito | 1 | 5 | 0 | 6 | 4 | 7 | 9 | 0 | 1 | 2
------- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
-Multiplicador | 3 | 2 | 9 | 8  | 7 | 6 | 5 | 4 | 3 | 2
-**Produto** | 3 | 10 | 0 | 48 | 32 | 49 | 54 | 0 | 3 | 4
+Dígito  | Multiplicador | **Produto**
+------- | ------------- | -----------
+1       | 3             | 3
+5       | 2             | 10
+0       | 9             | 0
+6       | 8             | 48
+4       | 7             | 32
+7       | 6             | 49
+9       | 5             | 54
+0       | 4             | 0
+1       | 3             | 3
+2       | 2             | 4
 
-A soma dos produtos é 203 que, dividido por dá 18 resto 5. O dígito verificador logo é 11 - 5 = 6.
+A soma dos produtos é 203 que, dividido por dá 18 resto 5. O dígito verificador logo é 11 - 5 = 6. Se o resto fosse 0 ou 1, o dígito verificador seria 0.
 
 ### Alguns esclarecimentos sobre campos específicos:
 
@@ -229,7 +237,7 @@ Campo | Descrição | Referência |
 `xFant` | Nome fantasia da empresa | |
 `enderEmit` | Tag dentro da qual são incluídas informações de endereço do emitente. | |
 `xLgr` | Logradouro | |
-`nro` | Número do endereço | |
+`nro` | Número do endereço | Se validação da nota for feita usando [libxml](http://www.xmlsoft.org/) e os arquivos XSD da Receita, [é necessário](https://groups.google.com/d/msg/nfephp/WUrnn3yGWeY/suUdOd6OLB8J) mudar o padrão de validação deste campo, trocando `{0,}` por `*` em `tiposBasico_v3.10.xsd`|
 `xBairro` | Bairro | |
 `cMun` | Código do município | [IBGE] (http://www.ibge.gov.br/home/geociencias/areaterritorial/area.shtm) |
 `fone` | Telefone com DDD seguido do número. Comporta até 11 dígitos. | [Nota técnica 2007/005](http://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=OK31wgvsgf0=), pág. 4 |
