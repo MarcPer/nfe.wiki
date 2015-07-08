@@ -237,8 +237,9 @@ Campo | Descrição | Referência |
 `xFant` | Nome fantasia da empresa | |
 `enderEmit` | Tag dentro da qual são incluídas informações de endereço do emitente. | |
 `xLgr` | Logradouro | |
-`nro` | Número do endereço | Se validação da nota for feita usando [libxml](http://www.xmlsoft.org/) e os arquivos XSD da Receita, [é necessário](https://groups.google.com/d/msg/nfephp/WUrnn3yGWeY/suUdOd6OLB8J) mudar o padrão de validação deste campo, trocando `{0,}` por `*` em `tiposBasico_v3.10.xsd`|
+`nro` | Número do endereço. Se validação da nota for feita usando [libxml](http://www.xmlsoft.org/) e os arquivos XSD da Receita, [é necessário](https://groups.google.com/d/msg/nfephp/WUrnn3yGWeY/suUdOd6OLB8J) mudar o padrão de validação deste campo, trocando `{0,}` por `*` em `tiposBasico_v3.10.xsd` | |
 `xBairro` | Bairro | |
 `cMun` | Código do município | [IBGE] (http://www.ibge.gov.br/home/geociencias/areaterritorial/area.shtm) |
 `fone` | Telefone com DDD seguido do número. Comporta até 11 dígitos. | [Nota técnica 2007/005](http://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=OK31wgvsgf0=), pág. 4 |
 `cPais` | Código do país | [Banco Central](http://www.bcb.gov.br/rex/Censo2000/port/manual/pais.asp?idpai=censo2000inf) |
+`NVE` | Nomenclatura de valor aduaneiro. Código composto de duas letras e 4 algarismos que identifica a mercadoria para aprimorar estatística de comércio exterior da RFB. Um produto pode possuir mais de um código. | [Tabela de códigos](http://www.receita.fazenda.gov.br/aduana/Estatisticas.htm)
