@@ -13,7 +13,7 @@ O wiki contém informações tanto da NFe, nota fiscal eletrônica de produto, q
 * [Webservices de Produção](http://www.nfe.fazenda.gov.br/portal/WebServices.aspx)
 
 ## NFSe (Nota fiscal de serviço)
-Cada município define como é feita a comunicação e o formato do XML que descreve o serviço e a tributação, chamado *Registro de Prestação de Serviços* (RPS). No entanto, há municípios que seguem o [padrão da ABRASF](http://www.flexdocs.com.br/guiaNFSe/gerar.RPS_v2.html) para o RPS, entre eles:
+Cada município define como é feita a comunicação e o formato do XML que descreve o serviço e a tributação, chamado ora de *Recibo Provisório de Serviço*, ora de *Registro de Prestação de Serviços*, sempre com a sigla RPS. No entanto, há municípios que seguem o [padrão da ABRASF](http://www.flexdocs.com.br/guiaNFSe/gerar.RPS_v2.html) para o RPS, entre eles:
 * Belo Horizonte
 * Betim (verificar)
 * Contagem (segundo [manual do usuário](http://www.contagem.mg.gov.br/arquivos/downloads/manual_usuario_nfs-e.pdf))
@@ -21,6 +21,7 @@ Cada município define como é feita a comunicação e o formato do XML que desc
 ### Referências
 
 #### Gerais
+* [TagPlus](http://suporte.tagplus.com.br/knowledgebase/articles/239960-quais-s%C3%A3o-os-munic%C3%ADpios-atendidos-pela-nfs-e): Lista com alguns municípios e os padrões de NFSe adotados por cada.
 * [Padrão RPS ABRASF](http://www.flexdocs.com.br/guiaNFSe/gerar.RPS_v2.html): Informações sobre o XML que descreve a NFSe
 
 #### Minas Gerais
