@@ -26,5 +26,5 @@ Cada município define como é feita a comunicação e o formato do XML que desc
 
 #### Minas Gerais
 * **Belo Horizonte** - [Manual de integração do contribuinte](http://www.pbh.gov.br/bhissdigital/download/nfse/Manual_De_Integracao_WebService_NFS-e_Belo_Horizonte.pdf): Informações para comunicação com o portal do município.
-* **Betim** - [Página do GINFES](http://betim.ginfes.com.br/): A área do prestador contém informações sobre os WebServices, Schemas e os manuais de integração.
+* **Betim** - [Página do GINFES](http://betim.ginfes.com.br/): A área do desenvolvedor contém informações sobre os WebServices, Schemas e os manuais de integração.
 * **Contagem** - [Informações gerais](http://www.contagem.mg.gov.br/?guia=372059): Schemas, webservices e manual de integração.
