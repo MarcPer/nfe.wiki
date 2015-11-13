@@ -23,6 +23,7 @@ Cada município define como é feita a comunicação e o formato do XML que desc
 #### Gerais
 * [TagPlus](http://suporte.tagplus.com.br/knowledgebase/articles/239960-quais-s%C3%A3o-os-munic%C3%ADpios-atendidos-pela-nfs-e): Lista com alguns municípios e os padrões de NFSe adotados por cada.
 * [Padrão RPS ABRASF](http://www.flexdocs.com.br/guiaNFSe/gerar.RPS_v2.html): Informações sobre o XML que descreve a NFSe
+* [Notas Técnicas da ABRASF](http://www.abrasf.org.br/paginas_multiplas_detalhes.php?cod_pagina=1&titulo=TEMAS%20T%C9CNICOS&data=nao): Manual de integração e modelo conceitual da NFSe no padrão ABRASF.
 
 #### Minas Gerais
 * **Belo Horizonte** - [Manual de integração do contribuinte](http://www.pbh.gov.br/bhissdigital/download/nfse/Manual_De_Integracao_WebService_NFS-e_Belo_Horizonte.pdf): Informações para comunicação com o portal do município.
